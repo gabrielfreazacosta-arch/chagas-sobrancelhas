@@ -1,26 +1,244 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-henna-100: #f7e6e5;
+--color-henna-500: #b86a70;
+--color-henna-600: #a2535a;
+--color-henna-700: #85404a;
+  --color-sand: #faf7f2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sand);
+  color: #292524;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+html[data-intro="skip"] .intro-overlay {
+  display: none;
+}
+
+.intro-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: #faf7f2;
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.intro-door-left {
+  left: 0;
+  box-shadow: inset -1px 0 0 rgb(162 83 90 / 0.35);
+}
+
+.intro-door-right {
+  right: 0;
+  box-shadow: inset 1px 0 0 rgb(162 83 90 / 0.35);
+}
+
+.intro-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 0.7s ease 0.1s;
+}
+
+.intro-door-left .intro-inner {
+  left: 0;
+}
+
+.intro-door-right .intro-inner {
+  right: 0;
+}
+
+.intro-logo {
+  width: min(78vw, 440px);
+  height: auto;
+  animation: intro-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-bar {
+  position: relative;
+  width: min(52vw, 220px);
+  height: 2px;
+  overflow: hidden;
+  background: rgb(162 83 90 / 0.18);
+}
+
+.intro-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #a2535a;
+  transform-origin: left;
+  animation: intro-fill 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.intro-overlay[data-phase="opening"] .intro-door-left {
+  transform: translateX(-100%);
+}
+
+.intro-overlay[data-phase="opening"] .intro-door-right {
+  transform: translateX(100%);
+}
+
+.intro-overlay[data-phase="opening"] .intro-inner {
+  opacity: 0;
+}
+
+.intro-skip {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1.25rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(41 37 36 / 0.15);
+  border-radius: 9999px;
+  background: transparent;
+  color: #57534e;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, background 0.2s ease;
+}
+
+.intro-skip:hover {
+  background: rgb(41 37 36 / 0.05);
+}
+
+.intro-overlay[data-phase="opening"] .intro-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.intro-zoom header,
+html.intro-zoom main,
+html.intro-zoom footer {
+  transform-origin: 50% 25%;
+  animation: intro-zoom 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-zoom {
+  from {
+    transform: scale(1.14);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@layer base {
+  :focus-visible {
+    outline: 2px solid #a2535a;
+    outline-offset: 3px;
+  }
+}
+.lightbox-image {
+  animation: lightbox-in 0.25s ease-out;
+}
+
+.carousel-progress {
+  transform-origin: left;
+  animation: carousel-progress 4.5s linear forwards;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-image,
+  .carousel-progress {
+    animation: none;
+  }
 }
